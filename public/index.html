@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truck Spare Parts Shop Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>Truck Parts</h1>
+      <nav>
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="products">Product Management</button>
+        <button class="nav-btn" data-tab="stock">Stock Management</button>
+        <button class="nav-btn" data-tab="sales">Sales System</button>
+        <button class="nav-btn" data-tab="purchases">Purchase System</button>
+        <button class="nav-btn" data-tab="reports">Reports</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section id="dashboard" class="tab active">
+        <h2>Dashboard Overview</h2>
+        <div class="cards" id="dashboardCards"></div>
+        <h3>Low Stock Alerts</h3>
+        <div id="lowStockList" class="table-wrap"></div>
+      </section>
+
+      <section id="products" class="tab">
+        <h2>Product Management</h2>
+        <form id="productForm" class="form-grid">
+          <input required name="name" placeholder="Product name" />
+          <select required name="category">
+            <option value="">Select Category</option>
+            <option>Wheel & Tyre</option>
+            <option>Brake System</option>
+            <option>Air System</option>
+            <option>Engine Parts</option>
+            <option>Electrical</option>
+            <option>Bearings & Suspension</option>
+            <option>Oils & Maintenance</option>
+            <option>Driver Utilities</option>
+          </select>
+          <input required type="number" step="0.01" name="purchase_price" placeholder="Purchase price" />
+          <input required type="number" step="0.01" name="sale_price" placeholder="Sale price" />
+          <input required type="number" name="quantity" placeholder="Quantity" />
+          <input name="supplier_name" placeholder="Supplier name" />
+          <button type="submit">Add Product</button>
+        </form>
+
+        <div class="filters">
+          <input id="searchProduct" placeholder="Search products" />
+          <select id="filterCategory">
+            <option value="">All categories</option>
+            <option>Wheel & Tyre</option>
+            <option>Brake System</option>
+            <option>Air System</option>
+            <option>Engine Parts</option>
+            <option>Electrical</option>
+            <option>Bearings & Suspension</option>
+            <option>Oils & Maintenance</option>
+            <option>Driver Utilities</option>
+          </select>
+        </div>
+        <div id="productsTable" class="table-wrap"></div>
+      </section>
+
+      <section id="stock" class="tab">
+        <h2>Stock Management</h2>
+        <p>Stock is updated automatically after every sale and purchase.</p>
+        <div id="stockHistoryTable" class="table-wrap"></div>
+      </section>
+
+      <section id="sales" class="tab">
+        <h2>Create Sale Invoice</h2>
+        <form id="saleForm" class="form-inline">
+          <select required id="saleProduct"></select>
+          <input required type="number" min="1" id="saleQty" placeholder="Quantity" />
+          <button type="submit">Add Item</button>
+        </form>
+        <div id="saleItems" class="table-wrap"></div>
+        <button id="completeSale">Complete Sale</button>
+        <button id="printBill">Print Bill</button>
+        <pre id="saleResult"></pre>
+      </section>
+
+      <section id="purchases" class="tab">
+        <h2>Purchase System</h2>
+        <div class="split">
+          <form id="supplierForm" class="form-grid">
+            <h3>Add Supplier</h3>
+            <input required name="name" placeholder="Supplier name" />
+            <input name="phone" placeholder="Phone" />
+            <input name="address" placeholder="Address" />
+            <button type="submit">Add Supplier</button>
+          </form>
+
+          <form id="purchaseForm" class="form-grid">
+            <h3>Record Purchase</h3>
+            <select required id="purchaseSupplier"></select>
+            <select required id="purchaseProduct"></select>
+            <input required type="number" min="1" id="purchaseQty" placeholder="Quantity" />
+            <input required type="number" min="0" step="0.01" id="purchaseCost" placeholder="Unit cost" />
+            <button type="submit">Save Purchase</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="reports" class="tab">
+        <h2>Reports</h2>
+        <div class="reports-grid">
+          <div>
+            <h3>Daily Sales</h3>
+            <div id="dailyReport" class="table-wrap"></div>
+          </div>
+          <div>
+            <h3>Monthly Profit</h3>
+            <div id="monthlyReport" class="table-wrap"></div>
+          </div>
+          <div>
+            <h3>Top Selling Products</h3>
+            <div id="topProductsReport" class="table-wrap"></div>
+          </div>
+          <div>
+            <h3>Stock Report</h3>
+            <div id="stockReport" class="table-wrap"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
